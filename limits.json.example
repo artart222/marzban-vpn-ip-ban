@@ -1,0 +1,8 @@
+{
+  "default": 1,
+  "users": {
+    "alice": 3,
+    "bob": 2
+  },
+  "except_users": ["admin"]
+}

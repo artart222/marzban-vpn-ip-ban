@@ -1,0 +1,17 @@
+[Unit]
+Description=VPN IP enforcer (Cloudflare Access Rules)
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vpn-ip-ban
+ExecStart=/usr/bin/python3 /opt/vpn-ip-ban/enforcer.py
+Restart=always
+RestartSec=3
+EnvironmentFile=/opt/vpn-ip-ban/config.env
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

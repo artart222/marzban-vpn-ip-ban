@@ -1,0 +1,26 @@
+# Secrets / local overrides
+config.env
+*.env
+!config.env.example
+limits.json
+!limits.json.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Runtime state
+state.json
+state.json.tmp
+state/
+*.sqlite3
+*.db

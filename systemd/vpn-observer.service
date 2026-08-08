@@ -1,0 +1,17 @@
+[Unit]
+Description=VPN IP observer (dry-run, no disable)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vpn-ip-ban
+ExecStart=/usr/bin/python3 /opt/vpn-ip-ban/observer.py
+Restart=always
+RestartSec=3
+EnvironmentFile=/opt/vpn-ip-ban/config.env
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
